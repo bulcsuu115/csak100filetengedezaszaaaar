@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Logo Quiz</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <h1>Logo Quiz</h1>
+      <p>Válaszd ki hogy a két kép közül melyik a helyes logó</p>
+    </header>
+
+    <section class="statusbar">
+      <div class="scoreboard">
+        <span>Kör: <strong id="kor">1</strong>/<span id="osszeskor">-</span></span>
+        <span>Pontszám: <strong id="pont">0</strong></span>
+      </div>
+      <div class="controls">
+        <label for="nehezseg">Nehézség:</label>
+        <select id="nehezseg" aria-label="Nehézségi szint kiválasztása">
+          <option value="konnyu">könnyű</option>
+          <option value="kozepes">közepes</option>
+          <option value="nehez">nehéz</option>
+        </select>
+        <button id="modgomb" class="mini-btn" aria-haspopup="dialog" aria-controls="modablak">Mód választása</button>
+      </div>
+      <div class="progress">
+        <div class="progress-inner" id="haladas"></div>
+      </div>
+    </section>
+
+    <div class="modal-overlay" id="modablak" aria-modal="true" role="dialog" aria-labelledby="modcim">
+      <div class="modal">
+        <h2 id="modcim">Válassz játékmódot</h2>
+        <p class="muted">Melyik nehézséggel szeretnél játszani?</p>
+        <div class="mode-buttons">
+          <button class="mode-btn" data-diff="konnyu">könnyű</button>
+          <button class="mode-btn" data-diff="kozepes">közepes</button>
+          <button class="mode-btn" data-diff="nehez">nehéz</button>
+        </div>
+      </div>
+    </div>
+
+    <main class="game" id="game">
+      <div class="choices">
+        <button class="card" id="kartyaa" aria-label="Bal oldali kép" data-choice="0">
+          <img id="kepa" alt="Bal oldali logó" />
+        </button>
+        <button class="card" id="kartyab" aria-label="Jobb oldali kép" data-choice="1">
+          <img id="kepb" alt="Jobb oldali logó" />
+        </button>
+      </div>
+
+      <div class="feedback" id="visszajelzes" role="status" aria-live="polite"></div>
+
+      <div class="actions">
+        <button id="kovgomb" class="btn" disabled>Következő</button>
+        <button id="ujragomb" class="btn btn-secondary" hidden>Újra</button>
+      </div>
+    </main>
+  </div>
+
+  <script src="./script.js"></script>
+</body>
+</html>
